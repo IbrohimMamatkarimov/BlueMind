@@ -89,21 +89,21 @@ export function StudyDesk({ hasSession }: { hasSession: boolean }) {
           <div className="study-focus__actions"><Link href={practiceHref} className="study-primary">Start practice <ArrowRight size={16}/></Link><Link href="/mocks" className="study-focus__secondary">Mock tests <ArrowUpRight size={15}/></Link></div>
           <SatCountdown/>
         </section>
-        <section className="study-targets"><div className="study-section-label"><span>TODAY’S MOMENTUM</span><span>{completedGoals}/3 targets</span></div>
+        <section className="study-targets"><div className="study-section-label"><span>TODAY’S MOMENTUM</span><span>{`${completedGoals}/3 targets`}</span></div>
           <div className="study-targets__center"><div className="study-progress-ring" style={{background:`conic-gradient(#96758c ${overall}%, var(--study-track) 0)`}}><span><strong>{overall}<small>%</small></strong><small>daily progress</small></span></div><RobotMascot className="study-desk-robot" mood={completedGoals===3?"happy":"idle"}/></div>
           <p>{completedGoals===3?"All targets complete. Keep the habit going.":`${3-completedGoals} targets left. Every small step counts.`}</p>
           <button type="button" onClick={()=>{setDraftGoals(goals);setEditingGoals(true);}}>Adjust your targets <ArrowRight size={12}/></button>
         </section>
       </div>
       <div className="study-work-grid">
-        <section className="study-panel"><header className="study-panel__heading"><div><p>YOUR ROUTINE</p><h2>Your daily plan</h2></div><span className="study-count-pill">{completedGoals} done</span></header>
+        <section className="study-panel"><header className="study-panel__heading"><div><p>YOUR ROUTINE</p><h2>Your daily plan</h2></div><span className="study-count-pill">{`${completedGoals} done`}</span></header>
           <TaskRow icon={<BookOpenCheck size={20}/>} title="Practice questions" detail={data.plan.weakSkill?`Recommended: ${data.plan.weakSkill.skill}`:"Build accuracy with a focused question set."} value={data.today.questions} goal={goals.questions} href={practiceHref} tone="blue"/>
           <TaskRow icon={<RotateCcw size={20}/>} title="Review your mistakes" detail={data.plan.mistakesDue?`${data.plan.mistakesDue} questions need another look.`:"Turn missed questions into lessons you remember."} value={data.today.reflections} goal={goals.mistakes} href="/notebook" tone="mint"/>
           <TaskRow icon={<Layers3 size={20}/>} title="Keep words in memory" detail={data.plan.vocabularyDue?`${data.plan.vocabularyDue} vocabulary cards due.`:data.plan.wordsToDefine?`${data.plan.wordsToDefine} saved words need definitions.`:"Capture useful words and revisit them regularly."} value={data.today.vocabularyReviews} goal={goals.vocabulary} href="/vocabulary" tone="violet"/>
         </section>
         <aside className="study-panel study-week"><header className="study-panel__heading"><div><p>LAST SEVEN DAYS</p><h2>This week</h2></div><Link href="/progress" aria-label="Open progress report"><ArrowUpRight size={18}/></Link></header>
-          <div className="study-week__main"><strong>{data.weekly.questions}</strong><span>questions practiced</span><div><span>{data.weekly.accuracy==null?"No accuracy data yet":data.weekly.accuracy+"% accuracy"}</span><span>{data.weekly.sessions} sessions</span></div></div>
-          <div className="study-week__rows"><span>Words added <b>{data.weekly.vocabularyAdded}</b></span><span>Vocabulary reviews <b>{data.weekly.vocabularyReviews}</b></span><span>Mistake reflections <b>{data.weekly.reflections}</b></span><span>Personal best streak <b>{data.streak.best} days</b></span></div>
+          <div className="study-week__main"><strong>{data.weekly.questions}</strong><span>questions practiced</span><div><span>{data.weekly.accuracy==null?"No accuracy data yet":data.weekly.accuracy+"% accuracy"}</span><span>{`${data.weekly.sessions} sessions`}</span></div></div>
+          <div className="study-week__rows"><span>Words added <b>{data.weekly.vocabularyAdded}</b></span><span>Vocabulary reviews <b>{data.weekly.vocabularyReviews}</b></span><span>Mistake reflections <b>{data.weekly.reflections}</b></span><span>Personal best streak <b>{`${data.streak.best} days`}</b></span></div>
           <Link href="/progress" className="study-report-link">Explore your progress <ArrowRight size={14}/></Link>
         </aside>
       </div>

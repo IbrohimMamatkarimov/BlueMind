@@ -1,6 +1,32 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 const words:Record<string,string>={
+  "today’s targets, complete.": "Bugungi maqsadlar bajarildi.",
+  "turn a weak spot into progress.": "Qiynalayotgan mavzuni mashq qiling.",
+  "ready for your next win?": "Bugungi mashqqa tayyormisiz?",
+  "pick a skill. give it your focus.": "Bitta ko‘nikmani tanlab, uni mashq qiling.",
+  "all targets complete. keep the habit going.": "Barcha maqsadlar bajarildi. Shu odatni davom ettiring.",
+  "practice questions": "Savollarni yeching",
+  "build accuracy with a focused question set.": "Bitta mavzu bo‘yicha savollarni yechib, aniqligingizni oshiring.",
+  "review your mistakes": "Xatolaringizni tahlil qiling",
+  "turn missed questions into lessons you remember.": "Xato qilgan savollaringizni qayta ko‘rib chiqing.",
+  "keep words in memory": "So‘zlarni takrorlang",
+  "capture useful words and revisit them regularly.": "Kerakli so‘zlarni yozib, muntazam takrorlang.",
+  "no accuracy data yet": "Hozircha aniqlik ma’lumoti yo‘q",
+  "complete": "Bajarildi",
+  "open progress report": "Natijalar hisobotini ochish",
+  "study shortcuts": "O‘quv bo‘limlariga tezkor havolalar",
+  "close daily goals": "Kunlik maqsadlarni yopish",
+  "could not load your plan.": "Rejangizni yuklab bo‘lmadi.",
+  "your study plan could not be loaded. please try again.": "O‘quv rejangizni yuklab bo‘lmadi. Qayta urinib ko‘ring.",
+  "opening your practice page…": "Mashq sahifasi ochilmoqda…",
+  "account settings": "Hisob sozlamalari",
+  "your account": "Hisobingiz",
+  "collapse sidebar": "Yon menyuni yig‘ish",
+  "expand sidebar": "Yon menyuni kengaytirish",
+  "search workspace": "Ish maydonidan qidirish",
+  "log out": "Chiqish",
+  "targets": "maqsad",
   "today": "Bugun",
   "mock tests": "Sinov testlari",
   "question bank": "Savollar banki",
@@ -384,6 +410,17 @@ const words:Record<string,string>={
   "november": "noyabr",
   "december": "dekabr"
 };
+const studyPhrases: ReadonlyArray<readonly [RegExp, string]> = [
+   [/^(\d+)\/3 targets$/i, "$1/3 maqsad"],
+   [/^(\d+)% accuracy$/i, "$1% aniqlik"],
+   [/^(\d+) targets left\. Every small step counts\.$/i, "$1 ta maqsad qoldi."],
+   [/^(\d+) questions need another look\.$/i, "$1 ta savolni qayta ko‘rib chiqing."],
+   [/^(\d+) vocabulary cards due\.$/i, "$1 ta lug‘at kartasini takrorlang."],
+   [/^(\d+) saved words need definitions\.$/i, "$1 ta saqlangan so‘zga ta’rif yozing."],
+   [/^Recommended: (.+)$/i, "Tavsiya: $1"],
+   [/^Focus on (.+)\. Your recorded accuracy is (\d+)%\.$/i, "$1 mavzusini mashq qiling. Aniqligingiz $2%."],
+ ];
+
 export function SystemLanguage(){
  const [lang,setLang]=useState("uz");
  const originals=useRef(new WeakMap<Node, Map<string,{source:string;shown:string}>>());
@@ -400,7 +437,10 @@ export function SystemLanguage(){
  }
  function translate(value:string){const raw=value.trim();const exact=words[raw.toLowerCase()];
  if(typeof exact==="string")return value.replace(raw,exact);
- const count=raw.match(/^(\d[\d,.]*)\s+(questions?|modules?|minutes?|min|hours?|seconds?|days?|weeks?|months?|points?|words?|sessions?|reviews?|attempts?)$/i);
+ for (const [pattern, replacement] of studyPhrases) {
+   if (pattern.test(raw)) return value.replace(raw, raw.replace(pattern, replacement));
+ }
+ const count=raw.match(/^(\d[\d,.]*)\s+(questions?|modules?|minutes?|min|hours?|seconds?|days?|weeks?|months?|points?|words?|sessions?|reviews?|attempts?|targets|done)$/i);
  if(count){const unit=words[count[2].toLowerCase()]??words[count[2].toLowerCase()+"s"];if(unit)return value.replace(raw,count[1]+" "+unit);}
  const month=raw.match(/^([A-Za-z]+) (\d{4})$/);
  if(month && /^(January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(month[1]))return value.replace(raw,month[2]+"-yil "+words[month[1].toLowerCase()]);

@@ -10,11 +10,11 @@ export function AppShell({ userName, isAdmin = false, avatarData, guest = false,
   userName?: string | null; isAdmin?: boolean; avatarData?: string | null; guest?: boolean; anonymous?: boolean; children: React.ReactNode;
 }) {
   const theme = useAppTheme();
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
   const openingGuestPath = useRef(false);
   const [opening, setOpening] = useState(false);
   useEffect(() => {
-    try { setCollapsed(localStorage.getItem("bluemind-sidebar-collapsed") !== "0"); } catch {}
+    try { setCollapsed(localStorage.getItem("bluemind-sidebar-collapsed") === "1"); } catch {}
   }, []);
   function toggleCollapsed() { const next = !collapsed; setCollapsed(next); try { localStorage.setItem("bluemind-sidebar-collapsed", next ? "1" : "0"); } catch {} }
   const profile = { userName, isAdmin, avatarData, guest };
