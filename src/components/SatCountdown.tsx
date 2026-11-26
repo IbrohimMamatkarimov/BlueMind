@@ -8,8 +8,7 @@ export function SatCountdown(){
  const [now,setNow]=useState<number|null>(null);
  useEffect(()=>{const update=()=>setNow(Date.now());update();const timer=window.setInterval(()=>{if(!document.hidden)update();},1000);document.addEventListener("visibilitychange",update);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",update);};},[]);
  const day=now===null?null:dates.find(date=>new Date(date+"T00:00:00").getTime()>now);
- if(now===null)return <div className="sat-countdown" aria-label="Loading next SAT date"><CalendarDays size={25}/><span>Finding your next SAT…</span></div>;
- if(!day)return <a className="sat-countdown sat-countdown--link" href={source} target="_blank" rel="noreferrer"><CalendarDays size={25}/><span>Find upcoming SAT dates</span><ArrowUpRight size={15}/></a>;
+ if(now===null || !day)return <a className="sat-countdown sat-countdown--link" href={source} target="_blank" rel="noreferrer"><CalendarDays size={25}/><span>Find upcoming SAT dates</span><ArrowUpRight size={15}/></a>;
  const target=new Date(day+"T00:00:00");const seconds=Math.max(0,Math.floor((target.getTime()-now)/1000));
  const days=Math.floor(seconds/86400);const hours=Math.floor(seconds%86400/3600);const minutes=Math.floor(seconds%3600/60);const secs=seconds%60;
  const month=target.toLocaleDateString("en-US",{month:"short"});

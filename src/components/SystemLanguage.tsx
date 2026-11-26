@@ -21,6 +21,7 @@ const words:Record<string,string>={
   "light mode": "Kunduzgi rejim",
   "sign in": "Kirish",
   "log in": "Kirish",
+  "ask mira": "Miradan so‘rang",
   "email": "Elektron pochta",
   "password": "Parol",
   "create account": "Hisob yaratish",

@@ -54,7 +54,7 @@ export function StudentHelp({ title = "BlueMind Assistant", context = "Help this
   if (disabled) return null;
   if(!mounted)return null;
   return createPortal(<>
-    <button ref={launcher} type="button" aria-expanded={open} aria-controls="bluemind-companion" onClick={() => setOpen((value) => !value)} className="companion-launch companion-launch--robot">
+    <button ref={launcher} type="button" aria-label="Ask Mira" aria-expanded={open} aria-controls={open ? "bluemind-companion" : undefined} onClick={() => setOpen((value) => !value)} className="companion-launch companion-launch--robot">
       <img className="mira-art" src={MIRA_AVATAR} alt="" aria-hidden="true"/>
       <span className="text-left"><strong className="block text-sm">Mira</strong><span className="block text-[10px] text-blue-100">Your study guide</span></span>
     </button>

@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Check, Layers3, RotateCcw, Save, Target, X, Clock, ArrowUpRight } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Check, Layers3, RotateCcw, Save, Target, X, ArrowUpRight } from "lucide-react";
 import { SatCountdown } from "@/components/SatCountdown";
 import { RobotMascot } from "@/components/RobotMascot";
 interface TodayPayload {
@@ -10,6 +10,13 @@ interface TodayPayload {
   streak: { current: number; best: number; activeToday: boolean };
   weekly: { questions: number; accuracy: number | null; sessions: number; vocabularyAdded: number; vocabularyReviews: number; reflections: number; reflectedMistakes: number };
 }
+
+const EMPTY_DESK: TodayPayload = {
+  today: { questions: 0, correct: 0, accuracy: null, sessions: 0, vocabularyReviews: 0, reflections: 0 },
+  plan: { mistakesDue: 0, vocabularyDue: 0, wordsToDefine: 0, weakSkill: null },
+  streak: { current: 0, best: 0, activeToday: false },
+  weekly: { questions: 0, accuracy: null, sessions: 0, vocabularyAdded: 0, vocabularyReviews: 0, reflections: 0, reflectedMistakes: 0 },
+};
 
 interface Goals { questions: number; mistakes: number; vocabulary: number }
 const DEFAULT_GOALS: Goals = { questions: 10, mistakes: 3, vocabulary: 5 };
@@ -25,8 +32,8 @@ function TaskRow({ icon, title, detail, value, goal, href, tone }: { icon: React
     <span className="study-task__count"><b>{Math.min(value,goal)}<small>/{goal}</small></b><span>{complete?"Complete":"Continue"} <ArrowRight size={12}/></span></span>
   </Link>;
 }
-export default function TodayPage() {
-  const [data, setData] = useState<TodayPayload | null>(null);
+export function StudyDesk({ hasSession }: { hasSession: boolean }) {
+  const [savedData, setData] = useState<TodayPayload | null>(null);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
   const [editingGoals, setEditingGoals] = useState(false);
@@ -46,6 +53,7 @@ export default function TodayPage() {
   }, []);
 
   useEffect(() => {
+    if (!hasSession) return;
     const controller = new AbortController();
     setError("");
     fetch("/api/today", { signal: controller.signal }).then(async (response) => {
@@ -54,22 +62,25 @@ export default function TodayPage() {
       setData(body);
     }).catch((cause) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Could not load your plan."); });
     return () => controller.abort();
-  }, [reload]);
+  }, [hasSession, reload]);
 
-  const completedGoals = useMemo(() => data ? [data.today.questions >= goals.questions, data.today.reflections >= goals.mistakes, data.today.vocabularyReviews >= goals.vocabulary].filter(Boolean).length : 0, [data, goals]);
+  const data = savedData ?? EMPTY_DESK;
+  const completedGoals = [
+    data.today.questions >= goals.questions,
+    data.today.reflections >= goals.mistakes,
+    data.today.vocabularyReviews >= goals.vocabulary,
+  ].filter(Boolean).length;
   function saveGoals() {
     const next = { questions: Math.max(1, Math.min(100, draftGoals.questions)), mistakes: Math.max(1, Math.min(25, draftGoals.mistakes)), vocabulary: Math.max(1, Math.min(100, draftGoals.vocabulary)) };
     setGoals(next); setDraftGoals(next); window.localStorage.setItem(GOALS_KEY, JSON.stringify(next)); setEditingGoals(false);
   }
-  const practiceHref = data?.plan.weakSkill ? `/practice/browse?section=${encodeURIComponent(data.plan.weakSkill.section)}&skill=${encodeURIComponent(data.plan.weakSkill.skill)}` : "/practice";
+  const practiceHref = data.plan.weakSkill ? `/practice/browse?section=${encodeURIComponent(data.plan.weakSkill.section)}&skill=${encodeURIComponent(data.plan.weakSkill.skill)}` : "/practice";
 
 
-  const overall = data ? Math.round((Math.min(data.today.questions/goals.questions,1)+Math.min(data.today.reflections/goals.mistakes,1)+Math.min(data.today.vocabularyReviews/goals.vocabulary,1))/3*100) : 0;
-  return <div className="study-home">
+  const overall = Math.round((Math.min(data.today.questions/goals.questions,1)+Math.min(data.today.reflections/goals.mistakes,1)+Math.min(data.today.vocabularyReviews/goals.vocabulary,1))/3*100);
+  return <div className="study-home" aria-busy={hasSession && !savedData && !error}>
     <header className="study-page-title"><div><p>YOUR STUDY DESK</p><h1>Your next step.</h1><span>Practice. Review. Improve.</span></div><button type="button" onClick={()=>{setDraftGoals(goals);setEditingGoals(true);}} className="study-outline"><Target size={15}/> Daily targets</button></header>
     {error && <div role="alert" className="card p-5 text-sm text-brand-red">{error}<button type="button" className="btn-secondary ml-3" onClick={()=>setReload(value=>value+1)}>Try again</button></div>}
-    {!data&&!error&&<div className="study-loading" role="status">Preparing your study desk…<div/><div/></div>}
-    {data&&<>
       <div className="study-top-grid">
         <section className="study-focus">
 
@@ -97,7 +108,6 @@ export default function TodayPage() {
         </aside>
       </div>
       <nav className="study-shortcuts" aria-label="Study shortcuts"><Link href="/mocks"><BookOpenCheck size={17}/><span><strong>Mock library</strong><small>Practice in an exam setting</small></span><ArrowUpRight size={15}/></Link><Link href="/practice"><Target size={17}/><span><strong>Question bank</strong><small>Find the skill you want to improve</small></span><ArrowUpRight size={15}/></Link><Link href="/notebook"><RotateCcw size={17}/><span><strong>Your notebook</strong><small>Make every mistake useful</small></span><ArrowUpRight size={15}/></Link></nav>
-    </>}
     {editingGoals && <div role="dialog" aria-modal="true" aria-labelledby="goals-title" className="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/30 px-4"><div className="card w-full max-w-md p-6"><div className="flex items-start justify-between"><div><h2 id="goals-title" className="text-lg font-bold text-brand-navy">Daily goals</h2><p className="mt-1 text-xs text-brand-slate">Choose a realistic pace you can repeat.</p></div><button onClick={() => setEditingGoals(false)} aria-label="Close daily goals" className="rounded-lg p-1 text-brand-slate"><X size={18}/></button></div><div className="mt-5 space-y-4">{([['questions','Practice questions'],['mistakes','Mistake reflections'],['vocabulary','Vocabulary reviews']] as [keyof Goals,string][]).map(([key,label]) => <label key={key} className="flex items-center justify-between gap-4"><span className="text-sm font-semibold text-brand-navy">{label}</span><input type="number" min={1} max={key === "mistakes" ? 25 : 100} value={draftGoals[key]} onChange={(event) => setDraftGoals((current) => ({ ...current, [key]: Number(event.target.value) || 1 }))} className="w-24 rounded-lg border border-brand-border px-3 py-2 text-sm"/></label>)}</div><div className="mt-6 flex justify-end gap-2"><button onClick={() => setEditingGoals(false)} className="btn-secondary text-xs">Cancel</button><button onClick={saveGoals} className="btn-primary text-xs"><Save size={14}/> Save goals</button></div></div></div>}
 
   </div>;

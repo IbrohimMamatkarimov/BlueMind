@@ -220,7 +220,7 @@ export function MockCatalog({ guest = false }: { guest?: boolean }) {
       {groups && <div className="studio-library-meta"><span><i aria-hidden="true"/> Your library is ready</span><strong>{allMocks.length} practice sets</strong><span>Save your place. Return whenever you’re ready.</span></div>}
 
       {/* Section switcher — centered on its own row, dark-mode toggle pinned
-          to the right edge of that same row. Matches PublicLanding.tsx. */}
+          to the right edge of that same row. */}
       <div className="mock-catalog__controls">
         <div className="mock-catalog__sections flex flex-wrap items-center gap-1 bg-slate-100 rounded-full p-1">
           {(Object.keys(SECTION_META) as SectionTab[]).map((tab) => (
