@@ -47,6 +47,7 @@ const words:Record<string,string>={
   "light mode": "Kunduzgi rejim",
   "sign in": "Kirish",
   "log in": "Kirish",
+  "sat study guide": "SAT yordamchisi",
   "ask mira": "Miradan so‘rang",
   "email": "Elektron pochta",
   "password": "Parol",

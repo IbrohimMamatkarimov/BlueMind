@@ -54,9 +54,9 @@ export function StudentHelp({ title = "BlueMind Assistant", context = "Help this
   if (disabled) return null;
   if(!mounted)return null;
   return createPortal(<>
-    <button ref={launcher} type="button" aria-label="Ask Mira" aria-expanded={open} aria-controls={open ? "bluemind-companion" : undefined} onClick={() => setOpen((value) => !value)} className="companion-launch companion-launch--robot">
+    <button ref={launcher} type="button" aria-expanded={open} aria-controls={open ? "bluemind-companion" : undefined} onClick={() => setOpen((value) => !value)} className="companion-launch companion-launch--robot">
       <img className="mira-art" src={MIRA_AVATAR} alt="" aria-hidden="true"/>
-      <span className="text-left"><strong className="block text-sm">Mira</strong><span className="block text-[10px] text-blue-100">Your study guide</span></span>
+      <span className="companion-caption"><strong>Mira</strong><small>SAT study guide</small></span>
     </button>
     {open && <section id="bluemind-companion" role="dialog" aria-label="BlueMind Assistant" className="companion-panel">
       <header className="companion-heading"><img className="mira-art" src={MIRA_AVATAR} alt=""/><div className="flex-1"><h2 className="text-sm font-bold">{title}</h2><p className="text-xs text-blue-100">Mira helps you find the next clear step.</p></div><button type="button" onClick={() => {setOpen(false);launcher.current?.focus();}} aria-label="Close assistant" className="rounded-lg p-2 hover:bg-white/10"><X size={18}/></button></header>

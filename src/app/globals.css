@@ -1266,3 +1266,42 @@ body{background:#f7f3ed;color:#332b32}::selection{background:#e9d9e3}
 .study-mobile-login { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; background: #76536f; color: white; font-size: 13px; font-weight: 700; }
 .study-header-login { background: #76536f; border-color: #76536f; color: white; }
 .study-header-login:hover { background: #62445c; }
+
+.companion-launch {
+  display: grid !important;
+  justify-items: center;
+  align-content: end;
+  gap: 4px !important;
+  width: 112px !important;
+  height: auto !important;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.companion-launch::before { display: none !important; }
+
+.companion-launch > span.companion-caption {
+  display: grid !important;
+  position: static !important;
+  gap: 2px;
+  width: 100% !important;
+  height: auto !important;
+  padding: 5px 6px 6px !important;
+  clip: auto !important;
+  clip-path: none;
+  border: 1px solid #dfccd9;
+  border-radius: 10px;
+  background: #fffaf7 !important;
+  color: #4b3446 !important;
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 3px 10px #17223517;
+}
+
+.companion-launch > .companion-caption strong,
+.companion-launch > .companion-caption small { color: inherit; text-align: center; }
+.companion-launch > .companion-caption strong { font-size: 13px !important; font-weight: 750; }
+.companion-launch > .companion-caption small { display: block; font-size: 10px; }
+.companion-panel { bottom: 162px !important; height: min(640px, calc(100dvh - 178px)); max-height: calc(100dvh - 178px) !important; }
