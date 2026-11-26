@@ -45,7 +45,7 @@ export function MobileTopBar(profile: Profile) {
   return <header className="mobile-header md:hidden sticky top-0 z-40 border-b border-brand-border">
     <div className="h-16 px-4 flex items-center justify-between">
       <Link href="/today" className="flex items-center gap-2 font-extrabold text-brand-navy"><img src="/study-mark.svg" alt="" width={25} height={25} />BlueMind<span className="text-brand-blue -ml-2">.</span></Link>
-      <div className="flex items-center gap-2"><button onClick={toggleDark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="sidebar-utility">{dark ? <Sun size={19} /> : <Moon size={19} />}</button>{profile.guest ? <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-3.5 py-2 text-sm font-bold text-white shadow-sm transition hover:opacity-90 motion-reduce:transition-none"><LogIn size={15} aria-hidden="true" />Log in</Link> : <Link href="/account" aria-label="Your account"><Avatar {...profile} /></Link>}</div>
+      <div className="flex items-center gap-2"><button onClick={toggleDark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="sidebar-utility">{dark ? <Sun size={19} /> : <Moon size={19} />}</button><Link href="/login" className="study-mobile-login"><LogIn size={15} aria-hidden="true" />Log in</Link></div>
     </div>
     <nav aria-label="Main navigation" className="flex gap-1 px-3 pb-3 overflow-x-auto">
       {[...NAV_ITEMS, ...(profile.isAdmin ? [{ href: "/admin", label: "Admin", icon: ShieldCheck }] : [])].map(({ href, label, icon: Icon }) => {

@@ -51,7 +51,7 @@ export function AppShell({ userName, isAdmin = false, avatarData, guest = false,
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="flex"><Sidebar {...profile} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
         <div className="flex-1 min-w-0"><MobileTopBar {...profile} />
-          <WorkspaceBar guest={guest} openGuestPath={anonymous ? openAsGuest : undefined} />
+          <WorkspaceBar openGuestPath={anonymous ? openAsGuest : undefined} />
           {opening && <p className="sr-only" role="status">Opening your practice page…</p>}
           <main id="main-content" className="app-content max-w-7xl mx-auto px-4 sm:px-7 lg:px-10 py-7 sm:py-10" tabIndex={-1}>{children}</main>
         </div>

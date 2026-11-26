@@ -1238,16 +1238,16 @@ body{background:#f7f3ed;color:#332b32}::selection{background:#e9d9e3}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .companion-launch .mira-art { animation: mira-idle 5s ease-in-out infinite; }
-  .companion-launch:is(:hover, :focus-visible, [aria-expanded=true]) .mira-art {
+  .companion-launch .mira-art { animation: mira-idle 2.8s ease-in-out infinite; }
+  .companion-launch[aria-expanded=true] .mira-art {
     animation-play-state: paused;
   }
 }
 
 @keyframes mira-idle {
   0%, 100% { translate: 0 0; rotate: 0deg; }
-  35% { translate: 0 -6px; rotate: -3deg; }
-  70% { translate: 0 -2px; rotate: 2deg; }
+  35% { translate: 0 -12px; rotate: -7deg; }
+  70% { translate: 0 -2px; rotate: 5deg; }
 }
 
 .app-content > .study-home { animation: none; }
@@ -1255,3 +1255,14 @@ body{background:#f7f3ed;color:#332b32}::selection{background:#e9d9e3}
 @media (prefers-reduced-motion: reduce) {
   .companion-launch:hover .mira-art { transform: none; }
 }
+
+.companion-launch { right: clamp(24px, 2vw, 38px) !important; bottom: 26px !important; }
+.companion-panel { right: clamp(24px, 2vw, 38px) !important; }
+@media (max-width: 640px) {
+  .companion-launch { right: 19px !important; bottom: 20px !important; }
+  .companion-panel { right: 12px !important; }
+}
+
+.study-mobile-login { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; background: #76536f; color: white; font-size: 13px; font-weight: 700; }
+.study-header-login { background: #76536f; border-color: #76536f; color: white; }
+.study-header-login:hover { background: #62445c; }
