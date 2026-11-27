@@ -1238,16 +1238,24 @@ body{background:#f7f3ed;color:#332b32}::selection{background:#e9d9e3}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .companion-launch .mira-art { animation: mira-idle 2.8s ease-in-out infinite; }
-  .companion-launch[aria-expanded=true] .mira-art {
-    animation-play-state: paused;
+  .companion-launch[aria-expanded=false] .mira-art { animation: mira-idle 4s ease-in-out infinite; }
+  .companion-launch[aria-expanded=false]:focus-visible .mira-art { animation: mira-greet .85s ease-in-out; }
+  @media (hover: hover) {
+    .companion-launch[aria-expanded=false]:hover .mira-art { animation: mira-greet .85s ease-in-out; }
   }
 }
 
 @keyframes mira-idle {
+  0%, 21%, 68%, 100% { translate: 0 0; rotate: 0deg; }
+  38% { translate: -3px -10px; rotate: -9deg; }
+  54% { translate: 3px -7px; rotate: 7deg; }
+}
+
+@keyframes mira-greet {
   0%, 100% { translate: 0 0; rotate: 0deg; }
-  35% { translate: 0 -12px; rotate: -7deg; }
-  70% { translate: 0 -2px; rotate: 5deg; }
+  30% { translate: 0 -15px; rotate: -14deg; }
+  52% { translate: 0 -11px; rotate: 11deg; }
+  74% { translate: 0 -7px; rotate: -9deg; }
 }
 
 .app-content > .study-home { animation: none; }
