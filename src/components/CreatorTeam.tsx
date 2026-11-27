@@ -24,7 +24,7 @@ export function CreatorTeam({brand,accent}:{brand:string;accent:string}){
     <div className="creator-team-identity">
      <img className="creator-team-portrait" src="/creator-portrait.webp" alt="" width={320} height={400}/>
      <div>
-      <p className="creator-team-eyebrow">{english?"Founder":"Asoschi"}</p>
+      <p className="creator-team-eyebrow">Founder</p>
       <h2 id="creator-team-name">Ibrohim <span>Mamatkarimov</span></h2>
      </div>
     </div>
@@ -89,7 +89,7 @@ export function CreatorTeam({brand,accent}:{brand:string;accent:string}){
 .creator-team-identity{display:grid;grid-template-columns:clamp(76px,23vw,124px) minmax(0,1fr);gap:clamp(12px,4vw,26px);align-items:center}
 .creator-team-portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 43%;border-radius:16px;background:#e7e5e0;border:1px solid color-mix(in srgb,var(--creator-accent) 20%,transparent);box-shadow:0 6px 18px #15202614}
 .creator-team-identity h2 span{display:block;color:inherit;overflow-wrap:anywhere}
-.creator-team-identity .creator-team-eyebrow{margin-bottom:8px;font-size:10px;line-height:1.45;letter-spacing:.09em}
+.creator-team-identity .creator-team-eyebrow{margin-bottom:8px;font-size:clamp(13px,3.6vw,16px);line-height:1.35;letter-spacing:.025em}
 @media(max-width:420px){.creator-team-identity h2{font-size:clamp(17px,5.8vw,27px)!important}.creator-team-cover{padding-inline:22px!important}}
 .creator-team-content{padding-top:26px!important}
 .creator-team-content h2{font-size:clamp(30px,6vw,38px)!important;letter-spacing:-.035em!important;line-height:1.13!important}
