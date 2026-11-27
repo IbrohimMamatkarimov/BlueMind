@@ -1238,25 +1238,25 @@ body{background:#f7f3ed;color:#332b32}::selection{background:#e9d9e3}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .companion-launch[aria-expanded=false] .mira-art { animation: mira-idle 2.15s ease-in-out infinite; }
-  .companion-launch[aria-expanded=false]:focus-visible .mira-art { animation: mira-greet 1.15s ease-in-out infinite; }
+  .companion-launch[aria-expanded=false] .mira-art { animation: mira-idle 5s ease-in-out infinite; }
+  .companion-launch[aria-expanded=false]:focus-visible .mira-art { animation: mira-greet 5s ease-in-out infinite; }
   @media (hover: hover) {
-    .companion-launch[aria-expanded=false]:hover .mira-art { animation: mira-greet 1.15s ease-in-out infinite; }
+    .companion-launch[aria-expanded=false]:hover .mira-art { animation: mira-greet 5s ease-in-out infinite; }
   }
 }
 
 @keyframes mira-idle {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  23% { translate: -7px -15px; rotate: -13deg; }
-  49% { translate: 4px -22px; rotate: 12deg; }
-  72% { translate: 7px -9px; rotate: -7deg; }
+  0%, 44%, 100% { translate: 0 0; rotate: 0deg; }
+  10.12% { translate: -7px -15px; rotate: -13deg; }
+  21.56% { translate: 4px -22px; rotate: 12deg; }
+  31.68% { translate: 7px -9px; rotate: -7deg; }
 }
 
 @keyframes mira-greet {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  30% { translate: 0 -15px; rotate: -14deg; }
-  52% { translate: 0 -11px; rotate: 11deg; }
-  74% { translate: 0 -7px; rotate: -9deg; }
+  0%, 44%, 100% { translate: 0 0; rotate: 0deg; }
+  13.2% { translate: 0 -15px; rotate: -14deg; }
+  22.88% { translate: 0 -11px; rotate: 11deg; }
+  32.56% { translate: 0 -7px; rotate: -9deg; }
 }
 
 .app-content > .study-home { animation: none; }
