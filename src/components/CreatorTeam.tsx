@@ -22,9 +22,9 @@ export function CreatorTeam({brand,accent}:{brand:string;accent:string}){
    <div className="creator-team-cover"><span className="creator-team-orbit"/><span className="creator-team-orbit second"/><span className="creator-team-wordmark">{brand}</span><button type="button" onClick={close} aria-label={english?"Close":"Yopish"} className="creator-team-close"><X size={20}/></button></div>
    <div className="creator-team-content">
     <div className="creator-team-identity">
-     <img className="creator-team-portrait" src="/creator-portrait.webp" alt="" width={240} height={300}/>
+     <img className="creator-team-portrait" src="/creator-portrait.webp" alt="" width={320} height={400}/>
      <div>
-      <p className="creator-team-eyebrow">{english?"THE PERSON BEHIND "+brand.toUpperCase():brand.toUpperCase()+" YARATUVCHISI"}</p>
+      <p className="creator-team-eyebrow">{english?"Founder":"Asoschi"}</p>
       <h2 id="creator-team-name">Ibrohim <span>Mamatkarimov</span></h2>
      </div>
     </div>
