@@ -61,6 +61,7 @@ const words:Record<string,string>={
   "account": "Hisob",
   "settings": "Sozlamalar",
   "sign out": "Chiqish",
+  "could not sign out. try again.": "Hisobdan chiqib bo‘lmadi. Qayta urinib ko‘ring.",
   "mock library": "Testlar kutubxonasi",
   "start practice": "Mashqni boshlash",
   "coming soon": "Tez orada",

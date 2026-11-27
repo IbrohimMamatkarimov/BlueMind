@@ -13,11 +13,32 @@ export function AppShell({ userName, isAdmin = false, avatarData, guest = false,
   const [collapsed, setCollapsed] = useState(false);
   const openingGuestPath = useRef(false);
   const [opening, setOpening] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
   useEffect(() => {
     try { setCollapsed(localStorage.getItem("bluemind-sidebar-choice-v2") === "1"); } catch {}
   }, []);
   function toggleCollapsed() { const next = !collapsed; setCollapsed(next); try { localStorage.setItem("bluemind-sidebar-choice-v2", next ? "1" : "0"); } catch {} }
   const profile = { userName, isAdmin, avatarData, guest };
+
+  async function signOut() {
+    setSigningOut(true);
+    setSignOutError(false);
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Sign out failed");
+      try {
+        localStorage.removeItem("bluemind-vocabulary-cache-v1");
+        localStorage.removeItem("bluemind-vocabulary-review-queue-v1");
+      } catch {}
+      window.location.replace("/login");
+    } catch {
+      setSignOutError(true);
+      setSigningOut(false);
+    }
+  }
+
+  const signOutAction = anonymous ? undefined : signOut;
 
   async function openAsGuest(href: string) {
     if (openingGuestPath.current) return;
@@ -50,8 +71,9 @@ export function AppShell({ userName, isAdmin = false, avatarData, guest = false,
     <div onClickCapture={anonymous ? handleGuestLink : undefined} data-guest={guest ? "true" : "false"} className={`app-shell min-h-screen ${theme.dark ? "app-dark dark" : ""}`}>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="flex"><Sidebar {...profile} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
-        <div className="flex-1 min-w-0"><MobileTopBar {...profile} />
-          <WorkspaceBar guest={guest} openGuestPath={anonymous ? openAsGuest : undefined} />
+        <div className="flex-1 min-w-0"><MobileTopBar {...profile} onSignOut={signOutAction} signingOut={signingOut} />
+          <WorkspaceBar guest={guest} onSignOut={signOutAction} signingOut={signingOut} openGuestPath={anonymous ? openAsGuest : undefined} />
+          {signOutError && <p className="px-4 pt-3 text-sm text-brand-red" role="alert">Could not sign out. Try again.</p>}
           {opening && <p className="sr-only" role="status">Opening your practice page…</p>}
           <main id="main-content" className="app-content max-w-7xl mx-auto px-4 sm:px-7 lg:px-10 py-7 sm:py-10" tabIndex={-1}>{children}</main>
         </div>

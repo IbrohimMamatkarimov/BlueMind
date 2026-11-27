@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { BookMarked, BookOpen, CalendarCheck2, ChartNoAxesCombined, FileText, LogIn, LogOut, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sun, UserRound } from "lucide-react";
 import { useTheme } from "./AppShell";
 export const NAV_ITEMS = [
@@ -16,9 +16,8 @@ function Avatar({ avatarData, userName }: Profile) {
   return <span className="avatar">{avatarData ? <img src={avatarData} alt="" className="w-full h-full object-cover" /> : userName ? userName[0].toUpperCase() : <UserRound size={18} />}</span>;
 }
 export function Sidebar({ collapsed, onToggleCollapsed, ...profile }: Profile & { collapsed: boolean; onToggleCollapsed: () => void }) {
-  const pathname = usePathname(); const router = useRouter(); const { dark, toggleDark } = useTheme();
+  const pathname = usePathname(); const { dark, toggleDark } = useTheme();
   const items = profile.isAdmin ? [...NAV_ITEMS, { href: "/admin", label: "Admin", icon: ShieldCheck }] : NAV_ITEMS;
-  async function logout() { const response = await fetch("/api/auth/logout", { method: "POST" }); if (response.ok) { try { window.localStorage.removeItem("bluemind-vocabulary-cache-v1"); window.localStorage.removeItem("bluemind-vocabulary-review-queue-v1"); } catch {} router.push("/login"); router.refresh(); } }
   return <aside className={`app-sidebar hidden md:flex flex-col shrink-0 h-screen sticky top-0 ${collapsed ? "w-[76px]" : "w-[216px]"}`}>
     <Link href="/today" aria-label="BlueMind home" className={`h-20 flex items-center gap-2.5 ${collapsed ? "justify-center" : "px-6"}`}>
       <img src="/study-mark.svg" alt="" width={30} height={30} className="shrink-0" />{!collapsed && <span className="text-lg font-extrabold text-brand-navy tracking-tight">BlueMind<span className="text-brand-blue">.</span></span>}
@@ -34,18 +33,17 @@ export function Sidebar({ collapsed, onToggleCollapsed, ...profile }: Profile & 
       <button onClick={toggleDark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"} className={`nav-link w-full ${collapsed ? "justify-center px-0" : "px-3"}`}>{dark ? <Sun size={19} /> : <Moon size={19} />}{!collapsed && <span>{dark ? "Light mode" : "Dark mode"}</span>}</button>
       {!profile.guest && <Link href="/account" aria-label="Your account" title="Your account" className={`flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 ${collapsed ? "justify-center" : ""}`}><Avatar {...profile} />{!collapsed && <div className="min-w-0"><p className="text-sm font-semibold text-brand-navy truncate">{profile.userName ?? "Your account"}</p><p className="text-xs text-brand-slate">Account settings</p></div>}</Link>}
       <div className="flex gap-1">
-        {!profile.guest && <button onClick={logout} title="Log out" aria-label="Log out" className="sidebar-utility"><LogOut size={17} /></button>}
         <button onClick={onToggleCollapsed} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="sidebar-utility flex-1">{collapsed ? <PanelLeftOpen size={17} /> : <><PanelLeftClose size={17} /><span>Collapse</span></>}</button>
       </div>
     </div>
   </aside>;
 }
-export function MobileTopBar(profile: Profile) {
+export function MobileTopBar(profile: Profile & { onSignOut?: () => void; signingOut?: boolean }) {
   const pathname = usePathname(); const { dark, toggleDark } = useTheme();
   return <header className="mobile-header md:hidden sticky top-0 z-40 border-b border-brand-border">
     <div className="h-16 px-4 flex items-center justify-between">
       <Link href="/today" className="flex items-center gap-2 font-extrabold text-brand-navy"><img src="/study-mark.svg" alt="" width={25} height={25} />BlueMind<span className="text-brand-blue -ml-2">.</span></Link>
-      <div className="flex items-center gap-2"><button onClick={toggleDark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="sidebar-utility">{dark ? <Sun size={19} /> : <Moon size={19} />}</button>{profile.guest ? <Link href="/login" className="study-mobile-login"><LogIn size={15} aria-hidden="true" />Log in</Link> : <Link href="/account" aria-label="Your account"><Avatar {...profile} /></Link>}</div>
+      <div className="flex items-center gap-2"><button onClick={toggleDark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="sidebar-utility">{dark ? <Sun size={19} /> : <Moon size={19} />}</button>{profile.guest ? <Link href="/login" className="study-mobile-login"><LogIn size={15} aria-hidden="true" />Log in</Link> : <Link href="/account" aria-label="Your account"><Avatar {...profile} /></Link>}{profile.onSignOut && <button type="button" className="study-signout" onClick={profile.onSignOut} disabled={profile.signingOut}><LogOut size={15} aria-hidden="true" />Sign out</button>}</div>
     </div>
     <nav aria-label="Main navigation" className="flex gap-1 px-3 pb-3 overflow-x-auto">
       {[...NAV_ITEMS, ...(profile.isAdmin ? [{ href: "/admin", label: "Admin", icon: ShieldCheck }] : [])].map(({ href, label, icon: Icon }) => {
